@@ -1,0 +1,26 @@
+<article class="movie-card">
+  <a [routerLink]="['/movie', movie.id]" class="movie-card__link">
+    <div class="movie-card__poster">
+      @if (poster(); as src) {
+        <img [src]="src" alt="" loading="lazy" width="342" height="513" />
+      } @else {
+        <div class="movie-card__placeholder" aria-hidden="true">{{ 'movie.noPoster' | t }}</div>
+      }
+    </div>
+    <div class="movie-card__body">
+      <h2 class="movie-card__title" dir="auto">{{ movie.title }}</h2>
+      <p class="movie-card__meta">{{ year() }} · {{ movie.vote_average.toFixed(1) }} ⭐</p>
+    </div>
+  </a>
+  <button
+    type="button"
+    class="movie-card__fav"
+    [class.movie-card__fav--on]="isFav()"
+    (click)="toggleFav($event)"
+    [attr.aria-pressed]="isFav()"
+    [attr.aria-label]="((isFav() ? 'card.removeFav' : 'card.addFav') | t)"
+    [attr.title]="((isFav() ? 'card.favOn' : 'card.favOff') | t)"
+  >
+    {{ isFav() ? '♥' : '♡' }}
+  </button>
+</article>

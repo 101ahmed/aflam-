@@ -1,0 +1,16 @@
+# التشغيل: من جذر aflam انسخ .env.example إلى .env واضبط TMDB_API_KEY
+#  docker compose up --build
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    environment:
+      TMDB_API_KEY: ${TMDB_API_KEY:-}
+
+  web:
+    build: ./frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - api

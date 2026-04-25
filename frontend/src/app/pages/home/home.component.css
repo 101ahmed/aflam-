@@ -1,0 +1,194 @@
+:host {
+  display: block;
+}
+
+.browse-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.browse-tabs__btn {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+}
+
+.browse-tabs__btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.browse-tabs__btn--active {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+
+.home-head {
+  margin-bottom: 1.25rem;
+}
+
+.home-head--skeleton .title-skel {
+  height: 1.5rem;
+  max-width: 12rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.toolbar-skel {
+  height: 2.5rem;
+  max-width: 100%;
+  border-radius: var(--radius);
+}
+
+.skeleton,
+.toolbar-skel,
+.card-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 0%,
+    #1e1e28 45%,
+    var(--bg-elevated) 90%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.1s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.movie-grid--skeleton {
+  min-height: 40vh;
+}
+
+.card-skeleton {
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.sort-select {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  min-width: 12rem;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.sort-select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.toolbar-group--paging {
+  flex: 1 1 auto;
+  align-items: flex-end;
+}
+
+@media (min-width: 640px) {
+  .toolbar-group--paging {
+    align-items: flex-end;
+  }
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.pager__btn {
+  font: inherit;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+}
+
+.pager__btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pager__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pager__meta,
+.results-meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.err-panel {
+  padding: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.btn-retry {
+  font: inherit;
+  cursor: pointer;
+  color: var(--bg);
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.1rem;
+  font-weight: 600;
+}
+
+.btn-retry:hover {
+  filter: brightness(1.05);
+}
+
+.btn-retry:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

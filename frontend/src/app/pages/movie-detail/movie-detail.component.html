@@ -1,0 +1,95 @@
+@if (state() === 'loading') {
+  <p class="page-status">{{ 'common.loading' | t }}</p>
+} @else if (state() === 'err') {
+  <p class="page-status page-status--err" role="alert">{{ errMsg() }}</p>
+} @else {
+  @if (movie(); as m) {
+    <article class="movie-detail">
+      @if (bg(); as b) {
+        <div class="movie-detail__backdrop" [style.background-image]="'url(' + b + ')'" aria-hidden="true"></div>
+      }
+      <div class="movie-detail__content">
+        <p class="movie-detail__back">
+          <a routerLink="/">← {{ 'common.backToList' | t }}</a>
+        </p>
+        <div class="movie-detail__row">
+          <div class="movie-detail__poster">
+            @if (post(); as p) {
+              <img [src]="p" alt="" width="500" height="750" />
+            } @else {
+              <div class="movie-card__placeholder">{{ 'movie.noPoster' | t }}</div>
+            }
+          </div>
+          <div class="movie-detail__text">
+            <h1 class="movie-detail__title" dir="auto">{{ m.title }}</h1>
+            @if (m.tagline) {
+              <p class="movie-detail__tagline" dir="auto">{{ m.tagline }}</p>
+            }
+            <p class="movie-detail__meta">{{ year() }} · {{ runtimeLabel() }} · {{ m.vote_average.toFixed(1) }} ⭐</p>
+            <p class="movie-detail__genres">{{ genresLine() }}</p>
+            <div class="movie-detail__actions">
+              <button
+                type="button"
+                class="btn-fav"
+                [class.btn-fav--on]="favorites.has(m.id)"
+                (click)="favorites.toggle(m.id)"
+                [attr.aria-pressed]="favorites.has(m.id)"
+              >
+                @if (favorites.has(m.id)) {
+                  {{ 'movie.inFavorites' | t }}
+                } @else {
+                  {{ 'movie.addFavorite' | t }}
+                }
+              </button>
+              <a
+                class="link-tmdb"
+                [href]="tmdbPageUrl(m.id)"
+                target="_blank"
+                rel="noopener noreferrer"
+                >{{ 'movie.onTmdb' | t }}</a
+              >
+            </div>
+            <section class="movie-detail__overview" aria-labelledby="ov-h">
+              <h2 id="ov-h" class="visually-hidden">{{ 'movie.overview' | t }}</h2>
+              <p dir="auto">{{ m.overview || ('movie.noOverview' | t) }}</p>
+            </section>
+          </div>
+        </div>
+        @if (trailerEmbed(); as te) {
+          <section class="movie-detail__trailer" aria-labelledby="tr-h">
+            <h2 id="tr-h" class="movie-detail__trailer-title">
+              {{ 'movie.trailer' | t }}
+            </h2>
+            @if (config.demoMode()) {
+              <p class="movie-detail__trailer-note">{{ 'movie.trailerDemo' | t }}</p>
+            }
+            <div class="trailer-embed-wrap">
+              <iframe
+                [src]="te"
+                class="trailer-embed"
+                [attr.title]="'movie.trailer' | t"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+          </section>
+        }
+        @if (similar().length) {
+          <section class="movie-detail__recs" aria-labelledby="recs-h">
+            <h2 id="recs-h" class="movie-detail__recs-title">
+              {{ 'movie.similar' | t }}
+            </h2>
+            <ul class="recs-rail" role="list">
+              @for (s of similar(); track s.id) {
+                <li class="recs-rail__cell">
+                  <app-movie-card [movie]="s" />
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+    </article>
+  }
+}

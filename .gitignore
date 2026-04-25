@@ -1,0 +1,18 @@
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Backend
+backend/target/
+backend/.idea/
+*.class
+# مفتاح TMDB المحلي (لا ترفع الملف الحقيقي)
+backend/src/main/resources/application-local.properties
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local

@@ -1,0 +1,18 @@
+<div class="app-shell">
+  @if (config.demoMode()) {
+    <div class="demo-banner" role="status">
+      {{ 'app.demoBanner' | t }}
+    </div>
+  }
+  <app-header></app-header>
+  <main class="site-main">
+    <router-outlet />
+  </main>
+  <footer class="site-footer">
+    @if (config.demoMode()) {
+      <p>{{ 'app.footerDemo' | t }}</p>
+    } @else {
+      <p>{{ 'app.footerTmdb' | t }}</p>
+    }
+  </footer>
+</div>

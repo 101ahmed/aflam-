@@ -1,0 +1,121 @@
+@if (state() === 'loading') {
+  <div class="home-head home-head--skeleton" aria-hidden="true">
+    <div class="skeleton title-skel"></div>
+    <div class="toolbar-skel"></div>
+  </div>
+  <ul class="movie-grid movie-grid--skeleton">
+    @for (_ of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; track $index) {
+      <li>
+        <div class="card-skeleton"></div>
+      </li>
+    }
+  </ul>
+  <p class="visually-hidden">{{ 'common.loading' | t }}</p>
+} @else if (state() === 'err') {
+  <div class="err-panel" role="alert">
+    <p class="page-status page-status--err">{{ errMsg() }}</p>
+    <button type="button" class="btn-retry" (click)="retry()">{{ 'common.retry' | t }}</button>
+  </div>
+} @else {
+  <div class="home-head">
+    @if (!searchQuery()) {
+      <div
+        class="browse-tabs"
+        role="tablist"
+        [attr.aria-label]="'home.browseAll' | t"
+      >
+        @for (tab of browseModes; track tab.id) {
+          <button
+            type="button"
+            role="tab"
+            class="browse-tabs__btn"
+            [class.browse-tabs__btn--active]="listMode() === tab.id"
+            [attr.aria-selected]="listMode() === tab.id"
+            (click)="setBrowseMode(tab.id)"
+          >
+            {{ tab.labelKey | t }}
+          </button>
+        }
+      </div>
+    }
+    <h1 class="page-title">
+      @if (searchQuery()) {
+        {{ 'home.headingSearch' | t: { q: searchQuery() } }}
+      } @else {
+        @switch (listMode()) {
+          @case ('now') {
+            {{ 'home.headingNow' | t }}
+          }
+          @case ('top') {
+            {{ 'home.headingTop' | t }}
+          }
+          @default {
+            {{ 'home.headingPopular' | t }}
+          }
+        }
+      }
+    </h1>
+    <div class="list-toolbar">
+      <div class="toolbar-group">
+        <label class="field-label" for="sort-select">{{ 'home.sortLabel' | t }}</label>
+        <select
+          id="sort-select"
+          class="sort-select"
+          name="listSort"
+          [ngModel]="sort()"
+          (ngModelChange)="onSortValue($event)"
+        >
+          @for (v of sortOrder; track v) {
+            <option [value]="v">{{ ('sort.' + v) | t }}</option>
+          }
+        </select>
+      </div>
+      <div class="toolbar-group toolbar-group--paging">
+        @if (totalPages() > 1) {
+          <div class="pager" role="navigation" [attr.aria-label]="'home.pagerAria' | t">
+            <button
+              type="button"
+              class="pager__btn"
+              (click)="goPage(-1)"
+              [disabled]="page() <= 1"
+            >
+              {{ 'home.prev' | t }}
+            </button>
+            <span class="pager__meta">
+              {{ 'home.pageOf' | t: { page: page(), total: totalPages() } }}
+            </span>
+            <button
+              type="button"
+              class="pager__btn"
+              (click)="goPage(1)"
+              [disabled]="page() >= totalPages()"
+            >
+              {{ 'home.next' | t }}
+            </button>
+          </div>
+        } @else if (totalResults() > 0) {
+          <span class="results-meta">
+            {{ 'home.resultsCount' | t: { n: totalResults() } }}
+          </span>
+        }
+      </div>
+    </div>
+  </div>
+  @if (movies().length === 0) {
+    <p class="empty-state">
+      @if (searchQuery().length) {
+        {{ 'home.emptySearch' | t }}
+      } @else {
+        {{ 'home.emptyList' | t }}
+      }
+    </p>
+  } @else {
+    <ul class="movie-grid">
+      @for (m of movies(); track m.id) {
+        <li>
+          <app-movie-card [movie]="m" />
+        </li>
+      }
+    </ul>
+  }
+}

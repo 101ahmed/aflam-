@@ -1,0 +1,24 @@
+@if (state() === 'empty') {
+  <h1 class="page-title">{{ 'favorites.title' | t }}</h1>
+  <p class="empty-state">
+    {{ 'favorites.hint' | t }}
+    <a routerLink="/">{{ 'favorites.browse' | t }}</a>
+  </p>
+} @else if (state() === 'loading') {
+  <p class="page-status">{{ 'common.loading' | t }}</p>
+} @else if (state() === 'err') {
+  <p class="page-status page-status--err" role="alert">{{ errMsg() }}</p>
+} @else {
+  <h1 class="page-title">{{ 'favorites.title' | t }}</h1>
+  @if (movies().length === 0) {
+    <p class="empty-state">{{ 'errors.favLoad' | t }}</p>
+  } @else {
+    <ul class="movie-grid">
+      @for (m of movies(); track m.id) {
+        <li>
+          <app-movie-card [movie]="m" />
+        </li>
+      }
+    </ul>
+  }
+}

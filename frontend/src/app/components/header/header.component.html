@@ -1,0 +1,40 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="site-header__brand">
+      <a routerLink="/" class="logo">{{ 'nav.brand' | t }}</a>
+      <nav class="nav-links" [attr.aria-label]="'nav.aria' | t">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link"
+          >{{ 'nav.home' | t }}</a
+        >
+        <a routerLink="/favorites" routerLinkActive="active" class="nav-link">{{
+          'nav.favorites' | t
+        }}</a>
+      </nav>
+    </div>
+    <div class="site-header__tools">
+      <label class="visually-hidden" for="lang-select">{{ 'lang.label' | t }}</label>
+      <select
+        id="lang-select"
+        class="lang-select"
+        [ngModel]="i18n.lang()"
+        (ngModelChange)="setLanguage($event)"
+        [attr.aria-label]="'lang.label' | t"
+      >
+        @for (opt of langOptions; track opt.code) {
+          <option [value]="opt.code">{{ opt.labelKey | t }}</option>
+        }
+      </select>
+      <form class="search-form" (ngSubmit)="onSearchSubmit()" role="search">
+        <input
+          type="search"
+          class="search-form__input"
+          name="q"
+          [(ngModel)]="searchText"
+          [placeholder]="'search.placeholder' | t"
+          [attr.aria-label]="'search.aria' | t"
+        />
+        <button type="submit" class="search-form__btn">{{ 'search.btn' | t }}</button>
+      </form>
+    </div>
+  </div>
+</header>

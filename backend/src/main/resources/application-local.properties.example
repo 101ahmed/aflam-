@@ -1,0 +1,11 @@
+# انسخ هذا الملف إلى: application-local.properties
+# (في نفس المجلد: src/main/resources)
+#
+# 1) أنشئ account على https://www.themoviedb.org/settings/api
+# 2) الصق "API Read Access Token" أو مفتاح V3 (api key) في السطر أدناه
+#
+# 3) شغّل الخادم بملف local:
+#    mvnw spring-boot:run -Dspring-boot.run.profiles=local
+#    أو من مجلد backend:  .\run-local.cmd
+#
+aflam.tmdb.api-key=الصق_مفتاح_TMDB_هنا
